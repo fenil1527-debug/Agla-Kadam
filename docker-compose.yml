@@ -7,6 +7,16 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
     volumes:
       - demo-data:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - --input-type=module
+        - -e
+        - "const response = await fetch('http://127.0.0.1:3000/'); if (!response.ok) process.exitCode = 1"
+      interval: 2s
+      timeout: 2s
+      retries: 15
 
 volumes:
   demo-data:

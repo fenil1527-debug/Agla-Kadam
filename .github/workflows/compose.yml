@@ -19,10 +19,10 @@ jobs:
       - name: Start without keys or an env file
         run: |
           test ! -f .env
-          docker compose up --build --detach
+          docker compose up --build --wait --wait-timeout 45
       - name: Verify the published port and demo directory
         run: |
-          curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 http://localhost:3000/ -o /tmp/agla-kadam.html
+          curl --fail --silent --show-error --retry 3 --retry-all-errors --retry-delay 1 --max-time 5 http://localhost:3000/ -o /tmp/agla-kadam.html
           grep -q '<title>Agla-Kadam' /tmp/agla-kadam.html
           asset=$(grep -oE '/assets/[^"]+\.js' /tmp/agla-kadam.html)
           test -n "$asset"
