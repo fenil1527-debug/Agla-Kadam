@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { afterEach, beforeEach, test } from 'node:test'
-import { getAnswer } from './intentMatcher.js'
+import { demoDirectory } from '../data/hospitalData.js'
+import { getAnswer, interpretQuestion } from './intentMatcher.js'
 import { speakText, stopSpeaking } from './textToSpeech.js'
 
 let voices
@@ -58,10 +59,15 @@ afterEach(() => {
   delete globalThis.window
 })
 
+function hindiAnswer(question) {
+  const request = interpretQuestion(question, demoDirectory)
+  return getAnswer(request, { directory: demoDirectory, checkpoint: 'entrance', confirmed: true, language: 'hi' })
+}
+
 test('waits for voiceschanged and speaks the complete Hindi answer with a Hindi voice', async () => {
-  const answer = getAnswer('Registration कहाँ है?', 'hi')
+  const answer = hindiAnswer('Registration कहाँ है?')
   const states = []
-  const speechPromise = speakText(answer.spoken.hi, 'hi-IN', (state) => states.push(state))
+  const speechPromise = speakText(answer.spoken, 'hi-IN', (state) => states.push(state))
 
   setTimeout(() => {
     voices = [
@@ -81,7 +87,7 @@ test('waits for voiceschanged and speaks the complete Hindi answer with a Hindi 
 
   assert.deepEqual(await speechPromise, { ok: true })
   assert.equal(utterances.length, 1)
-  assert.equal(utterances[0].text, answer.spoken.hi)
+  assert.equal(utterances[0].text, answer.spoken)
   assert.equal(utterances[0].voice.name, 'Microsoft मधुर Online (Natural) - Hindi (India)')
   assert.equal(utterances[0].lang, 'hi-IN')
   assert.equal(utterances[0].rate, 0.9)
@@ -104,11 +110,11 @@ test('speaks each requested Hindi navigation answer in full', async () => {
   ]
 
   for (const [question, expectedId] of cases) {
-    const answer = getAnswer(question, 'hi')
-    assert.equal(answer.id, expectedId)
-    assert.ok(answer.spoken.hi.length > 50)
-    assert.deepEqual(await speakText(answer.spoken.hi, 'hi-IN'), { ok: true })
-    assert.equal(utterances.at(-1).text, answer.spoken.hi)
+    const answer = hindiAnswer(question)
+    assert.equal(answer.destination, demoDirectory.destinations.find(({ id }) => id === expectedId).name.hi)
+    assert.ok(answer.spoken.length > 50)
+    assert.deepEqual(await speakText(answer.spoken, 'hi-IN'), { ok: true })
+    assert.equal(utterances.at(-1).text, answer.spoken)
     assert.equal(utterances.at(-1).voice.name, 'Microsoft मधुर Online (Natural) - Hindi (India)')
   }
 })

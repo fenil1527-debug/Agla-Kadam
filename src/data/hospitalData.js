@@ -1,167 +1,109 @@
-export const demoHospitalDataNotice = 'All locations and directions in this file are DEMO DATA only.'
+export const translations = (en, hi, gu) => ({ en, hi, gu })
+const t = translations
 
-export const hospitalLocations = [
+const locations = [
   {
     id: 'registration',
-    aliases: ['registration', 'register', 'registration counter', 'रजिस्ट्रेशन', 'पंजीकरण', 'નોંધણી'],
-    destination: { en: 'Registration counter', hi: 'पंजीकरण काउंटर', gu: 'નોંધણી કાઉન્ટર' },
-    response: {
-      en: 'It’s on the ground floor, beside the main entrance. Please register here first, then ask the counter team where to go next.',
-      hi: 'यह भूतल पर, मुख्य प्रवेश द्वार के पास है। पहले यहाँ पंजीकरण करें, फिर काउंटर पर आगे की जानकारी लें।',
-      gu: 'તે ભોંયતળિયે, મુખ્ય પ્રવેશદ્વારની બાજુમાં છે. પહેલાં અહીં નોંધણી કરો, પછી કાઉન્ટર પર આગળની માહિતી પૂછો.',
-    },
-    simpleResponse: {
-      en: 'Registration is on the ground floor by the main entrance. Register there first, then ask the counter team where to go next.',
-      hi: 'पंजीकरण मुख्य प्रवेश द्वार के पास भूतल पर है। पहले वहाँ पंजीकरण करें, फिर काउंटर पर आगे कहाँ जाना है पूछें।',
-      gu: 'નોંધણી મુખ્ય પ્રવેશદ્વાર પાસે ભોંયતળિયે છે. પહેલાં ત્યાં નોંધણી કરો, પછી કાઉન્ટર પર આગળ ક્યાં જવું તે પૂછો.',
-    },
-    nextStep: {
-      en: 'After registering, ask the counter team where to go next.',
-      hi: 'पंजीकरण के बाद, काउंटर पर आगे कहाँ जाना है पूछें।',
-      gu: 'નોંધણી કર્યા પછી, આગળ ક્યાં જવું તે કાઉન્ટર પર પૂછો.',
-    },
+    aliases: ['registration', 'register', 'रजिस्ट्रेशन', 'पंजीकरण', 'નોંધણી'],
+    name: t('Registration counter', 'पंजीकरण काउंटर', 'નોંધણી કાઉન્ટર'),
+    location: t('Ground floor, beside the main entrance.', 'भूतल पर, मुख्य प्रवेश द्वार के पास।', 'ભોંયતળિયે, મુખ્ય પ્રવેશદ્વાર પાસે.'),
+    step: t('Follow the signs for the main entrance. The counter is beside the entrance.', 'मुख्य प्रवेश द्वार के संकेत देखें। काउंटर द्वार के पास है।', 'મુખ્ય પ્રવેશદ્વારનાં ચિહ્નો અનુસરો. કાઉન્ટર પ્રવેશદ્વાર પાસે છે.'),
+    hours: t('Monday to Saturday, 8 am to 4 pm.', 'सोमवार से शनिवार, सुबह 8 से शाम 4 बजे तक।', 'સોમવારથી શનિવાર, સવારે 8થી સાંજે 4 વાગ્યા સુધી.'),
+    next: t('After registering, ask the counter team where to go next.', 'पंजीकरण के बाद, काउंटर पर पूछें कि आगे कहाँ जाना है।', 'નોંધણી પછી કાઉન્ટર પર પૂછો કે આગળ ક્યાં જવું.'),
   },
   {
     id: 'opd',
-    aliases: ['opd', 'outpatient', 'doctor', 'consultation', 'डॉक्टर', 'ओपीडी', 'ડૉક્ટર', 'ઓપીડી'],
-    destination: { en: 'OPD', hi: 'ओपीडी', gu: 'ઓપીડી' },
-    response: {
-      en: 'The OPD is on the first floor, past the central lift. Check your appointment slip for the room number.',
-      hi: 'ओपीडी पहली मंज़िल पर, बीच की लिफ्ट के आगे है। कमरे के नंबर के लिए अपनी अपॉइंटमेंट पर्ची देखें।',
-      gu: 'ઓપીડી પહેલા માળે, મધ્યની લિફ્ટની આગળ છે. રૂમ નંબર માટે તમારી એપોઇન્ટમેન્ટ સ્લિપ જુઓ.',
-    },
-    simpleResponse: {
-      en: 'OPD is on the first floor past the central lift. Check your appointment slip for the room number.',
-      hi: 'ओपीडी पहली मंज़िल पर बीच की लिफ्ट के आगे है। कमरे का नंबर अपनी अपॉइंटमेंट पर्ची पर देखें।',
-      gu: 'ઓપીડી પહેલા માળે મધ્યની લિફ્ટની આગળ છે. રૂમ નંબર તમારી એપોઇન્ટમેન્ટ સ્લિપ પર જુઓ.',
-    },
-    nextStep: {
-      en: 'Check your appointment slip for the room number.',
-      hi: 'कमरे के नंबर के लिए अपनी अपॉइंटमेंट पर्ची देखें।',
-      gu: 'રૂમ નંબર માટે તમારી એપોઇન્ટમેન્ટ સ્લિપ જુઓ.',
-    },
-  },
-  {
-    id: 'radiology',
-    aliases: ['x-ray', 'x ray', 'xray', 'radiology', 'एक्स रे', 'એક્સ રે'],
-    destination: { en: 'X-ray department', hi: 'एक्स-रे विभाग', gu: 'એક્સ-રે વિભાગ' },
-    response: {
-      en: 'It’s on the ground floor, in the diagnostic wing beside the main corridor. Please check in at the desk outside.',
-      hi: 'यह भूतल पर, मुख्य गलियारे के पास डायग्नोस्टिक विंग में है। कृपया बाहर के डेस्क पर पहले रिपोर्ट करें।',
-      gu: 'તે ભોંયતળિયે, મુખ્ય કોરિડોરની બાજુના ડાયગ્નોસ્ટિક વિંગમાં છે. કૃપા કરીને બહારના ડેસ્ક પર પહેલાં નોંધણી કરો.',
-    },
-    simpleResponse: {
-      en: 'X-ray is on the ground floor in the diagnostic wing by the main corridor. Check in at the desk outside.',
-      hi: 'एक्स-रे भूतल पर मुख्य गलियारे के पास डायग्नोस्टिक विंग में है। बाहर के डेस्क पर रिपोर्ट करें।',
-      gu: 'એક્સ-રે ભોંયતળિયે મુખ્ય કોરિડોર પાસેના ડાયગ્નોસ્ટિક વિંગમાં છે. બહારના ડેસ્ક પર નોંધણી કરો.',
-    },
-    nextStep: {
-      en: 'Check in at the desk outside.',
-      hi: 'बाहर के डेस्क पर रिपोर्ट करें।',
-      gu: 'બહારના ડેસ્ક પર નોંધણી કરો.',
-    },
+    aliases: ['opd', 'outpatient', 'consultation', 'doctor', 'ओपीडी', 'डॉक्टर', 'ઓપીડી', 'ડૉક્ટર'],
+    name: t('OPD', 'ओपीडी', 'ઓપીડી'),
+    location: t('First floor, past the central lift.', 'पहली मंज़िल पर, बीच की लिफ़्ट के आगे।', 'પહેલા માળે, મધ્યની લિફ્ટની આગળ.'),
+    step: t('Take the central lift to the first floor. Follow the OPD signs past the lift.', 'बीच की लिफ़्ट से पहली मंज़िल पर जाएँ। लिफ़्ट से आगे ओपीडी के संकेत देखें।', 'મધ્યની લિફ્ટથી પહેલા માળે જાઓ. લિફ્ટની આગળ ઓપીડીનાં ચિહ્નો અનુસરો.'),
+    next: t('Check your appointment slip for the room number or ask the OPD desk.', 'कमरे का नंबर पर्ची पर देखें या ओपीडी डेस्क पर पूछें।', 'રૂમ નંબર તમારી સ્લિપમાં જુઓ અથવા ઓપીડી ડેસ્ક પર પૂછો.'),
   },
   {
     id: 'laboratory',
-    aliases: ['blood test', 'blood testing', 'blood test lab', 'laboratory', 'lab', 'pathology', 'खून की जांच', 'रक्त जांच', 'ब्लड टेस्ट', 'લોહીની તપાસ', 'બ્લડ ટેસ્ટ'],
-    destination: { en: 'Blood testing laboratory', hi: 'रक्त जाँच प्रयोगशाला', gu: 'લોહીની તપાસની લેબોરેટરી' },
-    response: {
-      en: 'The laboratory is on the ground floor, next to the diagnostic wing. Bring your test form and check in at the lab desk.',
-      hi: 'प्रयोगशाला भूतल पर, डायग्नोस्टिक विंग के पास है। अपना टेस्ट फॉर्म लेकर लैब डेस्क पर जाएँ।',
-      gu: 'લેબોરેટરી ભોંયતળિયે, ડાયગ્નોસ્ટિક વિંગની બાજુમાં છે. તમારું ટેસ્ટ ફોર્મ લઈને લેબ ડેસ્ક પર જાઓ.',
-    },
-    simpleResponse: {
-      en: 'The lab is on the ground floor next to the diagnostic wing. Take your test form to the lab desk to check in.',
-      hi: 'लैब भूतल पर डायग्नोस्टिक विंग के पास है। अपना टेस्ट फॉर्म लेकर लैब डेस्क पर जाएँ।',
-      gu: 'લેબોરેટરી ભોંયતળિયે ડાયગ્નોસ્ટિક વિંગની બાજુમાં છે. તમારું ટેસ્ટ ફોર્મ લઈને લેબ ડેસ્ક પર જાઓ.',
-    },
-    nextStep: {
-      en: 'Bring your test form and check in at the lab desk.',
-      hi: 'अपना टेस्ट फॉर्म लेकर लैब डेस्क पर जाएँ।',
-      gu: 'તમારું ટેસ્ટ ફોર્મ લઈને લેબ ડેસ્ક પર જાઓ.',
-    },
+    aliases: ['sample collection', 'blood sample', 'blood test', 'blood testing', 'laboratory', 'lab', 'pathology', 'khoon ka sample', 'khun ka sample', 'khoon ka namuna', 'खून का सैंपल', 'खून का नमूना', 'खून की जांच', 'रक्त जांच', 'ब्लड टेस्ट', 'लैब', 'લોહીનો નમૂનો', 'લોહીની તપાસ', 'બ્લડ ટેસ્ટ', 'લેબ'],
+    name: t('Sample collection lab', 'नमूना संग्रह लैब', 'નમૂના સંગ્રહ લેબ'),
+    location: t('Ground floor, next to the diagnostic wing.', 'भूतल पर, जाँच विंग के पास।', 'ભોંયતળિયે, તપાસ વિભાગ પાસે.'),
+    step: t('Follow the diagnostic wing signs. The sample collection desk is beside the wing entrance.', 'जाँच विंग के संकेत देखें। नमूना संग्रह डेस्क विंग के प्रवेश द्वार के पास है।', 'તપાસ વિભાગનાં ચિહ્નો અનુસરો. નમૂના સંગ્રહ ડેસ્ક વિભાગના પ્રવેશદ્વાર પાસે છે.'),
+    next: t('Show your test form at the sample collection desk.', 'नमूना संग्रह डेस्क पर अपना जाँच फ़ॉर्म दिखाएँ।', 'નમૂના સંગ્રહ ડેસ્ક પર તમારું તપાસ ફોર્મ બતાવો.'),
   },
   {
     id: 'billing',
     aliases: ['billing', 'bill', 'payment', 'pay', 'fees', 'बिलिंग', 'बिल', 'ચુકવણી', 'બિલિંગ'],
-    destination: { en: 'Billing counter', hi: 'बिलिंग काउंटर', gu: 'બિલિંગ કાઉન્ટર' },
-    response: {
-      en: 'The billing counter is on the ground floor, across from the registration counter. Keep your visit slip handy.',
-      hi: 'बिलिंग काउंटर भूतल पर, पंजीकरण काउंटर के सामने है। अपनी विज़िट पर्ची साथ रखें।',
-      gu: 'બિલિંગ કાઉન્ટર ભોંયતળિયે, નોંધણી કાઉન્ટરની સામે છે. તમારી મુલાકાતની સ્લિપ સાથે રાખો.',
-    },
-    simpleResponse: {
-      en: 'Billing is on the ground floor across from registration. Keep your visit slip with you.',
-      hi: 'बिलिंग भूतल पर पंजीकरण के सामने है। अपनी विज़िट पर्ची साथ रखें।',
-      gu: 'બિલિંગ ભોંયતળિયે નોંધણી કાઉન્ટરની સામે છે. તમારી મુલાકાતની સ્લિપ સાથે રાખો.',
-    },
-    nextStep: {
-      en: 'Keep your visit slip handy.',
-      hi: 'अपनी विज़िट पर्ची साथ रखें।',
-      gu: 'તમારી મુલાકાતની સ્લિપ સાથે રાખો.',
-    },
+    name: t('Billing counter', 'बिलिंग काउंटर', 'બિલિંગ કાઉન્ટર'),
+    location: t('Ground floor, across from registration.', 'भूतल पर, पंजीकरण काउंटर के सामने।', 'ભોંયતળિયે, નોંધણી કાઉન્ટરની સામે.'),
+    step: t('Follow the registration signs. Billing is across from the registration counter.', 'पंजीकरण के संकेत देखें। बिलिंग पंजीकरण काउंटर के सामने है।', 'નોંધણીનાં ચિહ્નો અનુસરો. બિલિંગ નોંધણી કાઉન્ટરની સામે છે.'),
+    hours: t('Monday to Saturday, 8 am to 5 pm.', 'सोमवार से शनिवार, सुबह 8 से शाम 5 बजे तक।', 'સોમવારથી શનિવાર, સવારે 8થી સાંજે 5 વાગ્યા સુધી.'),
+    next: t('Keep your visit slip ready for the billing counter.', 'बिलिंग काउंटर के लिए अपनी पर्ची तैयार रखें।', 'બિલિંગ કાઉન્ટર માટે તમારી સ્લિપ તૈયાર રાખો.'),
   },
   {
-    id: 'pharmacy',
-    aliases: ['pharmacy', 'medicine', 'medicines', 'chemist', 'दवा', 'फार्मेसी', 'દવા', 'ફાર્મસી'],
-    destination: { en: 'Pharmacy', hi: 'फार्मेसी', gu: 'ફાર્મસી' },
-    response: {
-      en: 'The pharmacy is on the ground floor, near the main exit. Please bring your prescription to the counter.',
-      hi: 'फार्मेसी भूतल पर, मुख्य निकास के पास है। कृपया अपना प्रिस्क्रिप्शन काउंटर पर दिखाएँ।',
-      gu: 'ફાર્મસી ભોંયતળિયે, મુખ્ય બહાર નીકળવાના દરવાજા પાસે છે. કૃપા કરીને તમારું પ્રિસ્ક્રિપ્શન કાઉન્ટર પર બતાવો.',
-    },
-    simpleResponse: {
-      en: 'Pharmacy is on the ground floor near the main exit. Take your prescription to the counter.',
-      hi: 'फार्मेसी भूतल पर मुख्य निकास के पास है। अपना प्रिस्क्रिप्शन काउंटर पर दिखाएँ।',
-      gu: 'ફાર્મસી ભોંયતળિયે મુખ્ય બહાર નીકળવાના દરવાજા પાસે છે. તમારું પ્રિસ્ક્રિપ્શન કાઉન્ટર પર બતાવો.',
-    },
-    nextStep: {
-      en: 'Bring your prescription to the counter.',
-      hi: 'अपना प्रिस्क्रिप्शन काउंटर पर दिखाएँ।',
-      gu: 'તમારું પ્રિસ્ક્રિપ્શન કાઉન્ટર પર બતાવો.',
-    },
-  },
-  {
-    id: 'help-desk',
-    aliases: ['help desk', 'helpdesk', 'help', 'assistance', 'staff', 'मदद', 'सहायता', 'હેલ્પ ડેસ્ક', 'મદદ'],
-    destination: { en: 'Hospital help desk', hi: 'अस्पताल सहायता डेस्क', gu: 'હોસ્પિટલ હેલ્પ ડેસ્ક' },
-    response: {
-      en: 'The help desk is near the main entrance on the ground floor. The hospital team can guide you from there.',
-      hi: 'सहायता डेस्क भूतल पर, मुख्य प्रवेश द्वार के पास है। वहाँ अस्पताल की टीम आपकी मदद कर सकती है।',
-      gu: 'હેલ્પ ડેસ્ક ભોંયતળિયે, મુખ્ય પ્રવેશદ્વાર પાસે છે. ત્યાંથી હોસ્પિટલની ટીમ તમને માર્ગદર્શન આપી શકે છે.',
-    },
-    simpleResponse: {
-      en: 'The help desk is near the main entrance on the ground floor. Staff can guide you there.',
-      hi: 'सहायता डेस्क मुख्य प्रवेश द्वार के पास भूतल पर है। वहाँ कर्मचारी आपकी मदद करेंगे।',
-      gu: 'હેલ્પ ડેસ્ક મુખ્ય પ્રવેશદ્વાર પાસે ભોંયતળિયે છે. ત્યાંના કર્મચારીઓ તમને માર્ગદર્શન આપશે.',
-    },
+    id: 'radiology',
+    aliases: ['x ray', 'xray', 'radiology', 'एक्स रे', 'એક્સ રે'],
+    name: t('X-ray department', 'एक्स-रे विभाग', 'એક્સ-રે વિભાગ'),
+    location: t('Ground floor, inside the diagnostic wing.', 'भूतल पर, जाँच विंग के अंदर।', 'ભોંયતળિયે, તપાસ વિભાગની અંદર.'),
+    step: t('Enter the diagnostic wing and follow the X-ray signs to the check-in desk.', 'जाँच विंग में जाएँ और एक्स-रे के संकेत देखकर डेस्क तक पहुँचें।', 'તપાસ વિભાગમાં જાઓ અને એક્સ-રેનાં ચિહ્નો અનુસરીને ડેસ્ક સુધી પહોંચો.'),
+    next: t('Check in at the X-ray desk.', 'एक्स-रे डेस्क पर अपना नाम दर्ज कराएँ।', 'એક્સ-રે ડેસ્ક પર નોંધણી કરાવો.'),
   },
 ]
 
-export const fallbackAnswer = {
-  id: 'unknown',
-  destination: {
-    en: 'Let’s find someone who can help',
-    hi: 'आइए, मदद के लिए किसी से पूछें',
-    gu: 'ચાલો, મદદ માટે કોઈને પૂછીએ',
-  },
-  response: {
-    en: "I can't confirm that location yet. Please visit the hospital help desk near the main entrance so staff can guide you.",
-    hi: 'मैं अभी उस जगह की पुष्टि नहीं कर सकता। कृपया मुख्य प्रवेश द्वार के पास अस्पताल सहायता डेस्क पर जाएँ। वहाँ कर्मचारी आपकी मदद करेंगे।',
-    gu: 'હું અત્યારે તે સ્થળની પુષ્ટિ કરી શકતો નથી. કૃપા કરીને મુખ્ય પ્રવેશદ્વાર પાસેના હેલ્પ ડેસ્ક પર જાઓ, ત્યાંના કર્મચારીઓ તમને માર્ગદર્શન આપશે.',
-  },
+export const helpDesk = {
+  name: t('Hospital help desk', 'अस्पताल सहायता डेस्क', 'હોસ્પિટલ હેલ્પ ડેસ્ક'),
+  location: t(
+    'The help desk is on the ground floor, beside the main entrance.',
+    'सहायता डेस्क भूतल पर मुख्य प्रवेश द्वार के पास है।',
+    'હેલ્પ ડેસ્ક ભોંયતળિયે મુખ્ય પ્રવેશદ્વાર પાસે છે.',
+  ),
 }
 
-export const followUpWithoutContext = {
-  id: 'follow-up-without-context',
-  destination: {
-    en: 'Where would you like to go?',
-    hi: 'आप कहाँ जाना चाहते हैं?',
-    gu: 'તમારે ક્યાં જવું છે?',
+export const checkpoints = [
+  {
+    id: 'entrance',
+    name: t('Main entrance', 'मुख्य प्रवेश द्वार', 'મુખ્ય પ્રવેશદ્વાર'),
+    approach: t('From the entrance, follow the main corridor to the central lift lobby.', 'प्रवेश द्वार से मुख्य गलियारे से होकर बीच की लिफ़्ट की लॉबी तक जाएँ।', 'પ્રવેશદ્વારથી મુખ્ય કોરિડોર થઈને મધ્યની લિફ્ટની લોબી સુધી જાઓ.'),
   },
-  response: {
-    en: 'I do not have a previous destination to guide you from. Tell me where you need to go, or ask the hospital help desk near the main entrance.',
-    hi: 'मेरे पास पहले की कोई मंज़िल नहीं है जिससे मैं आपको आगे बता सकूँ। बताइए आपको कहाँ जाना है, या मुख्य प्रवेश द्वार के पास सहायता डेस्क से पूछें।',
-    gu: 'તમને આગળ માર્ગદર્શન આપવા માટે મારી પાસે અગાઉનું કોઈ સ્થળ નથી. તમારે ક્યાં જવું છે તે કહો, અથવા મુખ્ય પ્રવેશદ્વાર પાસેના હેલ્પ ડેસ્કને પૂછો.',
+  {
+    id: 'registration',
+    name: locations[0].name,
+    approach: t('From registration, follow the signs for the central lift lobby.', 'पंजीकरण से बीच की लिफ़्ट की लॉबी के संकेत देखें।', 'નોંધણીથી મધ્યની લિફ્ટની લોબીનાં ચિહ્નો અનુસરો.'),
   },
+  {
+    id: 'lift-lobby',
+    name: t('Ground-floor lift lobby', 'भूतल पर लिफ़्ट की लॉबी', 'ભોંયતળિયે લિફ્ટની લોબી'),
+  },
+  {
+    id: 'billing',
+    name: locations[3].name,
+    approach: t('From billing, follow the main corridor to the central lift lobby.', 'बिलिंग से मुख्य गलियारे से होकर बीच की लिफ़्ट की लॉबी तक जाएँ।', 'બિલિંગથી મુખ્ય કોરિડોર થઈને મધ્યની લિફ્ટની લોબી સુધી જાઓ.'),
+  },
+]
+
+const alreadyThere = t('You are at this destination.', 'आप इसी जगह पर हैं।', 'તમે આ સ્થળે જ છો.')
+const directSteps = {
+  'entrance:registration': t('Find the registration counter beside the entrance on this floor.', 'इसी मंज़िल पर प्रवेश द्वार के पास पंजीकरण काउंटर है।', 'આ જ માળે પ્રવેશદ્વાર પાસે નોંધણી કાઉન્ટર છે.'),
+  'entrance:billing': t('Find registration beside the entrance. Billing is across from it.', 'प्रवेश द्वार के पास पंजीकरण काउंटर देखें। बिलिंग उसके सामने है।', 'પ્રવેશદ્વાર પાસે નોંધણી કાઉન્ટર જુઓ. બિલિંગ તેની સામે છે.'),
+  'registration:billing': t('Cross the lobby to the billing counter opposite registration.', 'लॉबी पार करके पंजीकरण के सामने बिलिंग काउंटर तक जाएँ।', 'લોબી પાર કરીને નોંધણીની સામે બિલિંગ કાઉન્ટર સુધી જાઓ.'),
+  'billing:registration': t('Cross the lobby to the registration counter opposite billing.', 'लॉबी पार करके बिलिंग के सामने पंजीकरण काउंटर तक जाएँ।', 'લોબી પાર કરીને બિલિંગની સામે નોંધણી કાઉન્ટર સુધી જાઓ.'),
+}
+
+export const routeKey = (checkpoint, destination) => `${checkpoint}:${destination}`
+
+export const demoRoutes = Object.fromEntries(checkpoints.flatMap((checkpoint) =>
+  locations.map((destination) => {
+    const id = routeKey(checkpoint.id, destination.id)
+    const direct = checkpoint.id === destination.id ? alreadyThere : directSteps[id]
+    return [id, {
+      steps: direct ? [direct] : [checkpoint.approach, destination.step].filter(Boolean),
+      stepFree: destination.id !== 'radiology',
+    }]
+  }),
+))
+
+export const demoDirectory = {
+  version: 0,
+  destinations: locations.map(({ id, aliases, name, location, hours, next }) => ({
+    id, aliases, name, location, hours: hours ?? t('', '', ''), next,
+  })),
+  unavailableRoutes: [],
+  notice: t('', '', ''),
+  verification: { owner: 'Agla-Kadam demo team', verifier: 'Agla-Kadam demo team', date: '2026-11-30' },
 }

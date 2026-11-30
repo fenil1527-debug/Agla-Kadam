@@ -1,0 +1,34 @@
+name: Judge startup
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Start without keys or an env file
+        run: |
+          test ! -f .env
+          docker compose up --build --detach
+      - name: Verify the published port and demo directory
+        run: |
+          curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 http://localhost:3000/ -o /tmp/agla-kadam.html
+          grep -q '<title>Agla-Kadam' /tmp/agla-kadam.html
+          asset=$(grep -oE '/assets/[^"]+\.js' /tmp/agla-kadam.html)
+          test -n "$asset"
+          curl --fail --silent --show-error "http://localhost:3000$asset" -o /dev/null
+          curl --fail --silent --show-error http://localhost:3000/api/directory | python3 -c 'import json, sys; assert len(json.load(sys.stdin)["destinations"]) == 5'
+          docker compose exec -T app sh -c 'test -w /app/data/state'
+      - name: Stop containers
+        if: always()
+        run: docker compose down --volumes

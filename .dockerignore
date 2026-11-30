@@ -1,0 +1,7 @@
+.git
+.env*
+.review-npm-cache
+data
+dist
+node_modules
+*.log
